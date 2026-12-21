@@ -1,16 +1,40 @@
 # Alocador de Cortes de Tubos
 
+![Python](https://img.shields.io/badge/Python-16324F?style=flat-square) ![PDF](https://img.shields.io/badge/PDF-096B66?style=flat-square)
+
 **Demonstração:** Ferramenta Python de linha de comando para alocação de cortes e geração local de PDF.
 
-**Validações:** [GitHub Actions](https://github.com/pedrodenadai29/tube-cutting-optimization/actions)
+[English](README.md) · [GitHub Actions](https://github.com/pedrodenadai29/tube-cutting-optimization/actions)
 
 Aplicação de linha de comando em Python para organizar cortes de tubos de diferentes comprimentos e matérias-primas, distribuir os cortes em tubos disponíveis e gerar um relatório PDF de aproveitamento e desperdício.
+
+## Exemplo ilustrativo
+
+O aproveitamento depende do comprimento e da matéria-prima. Para uma barra de 6.000 mm, considere cortes de 2.500, 2.000 e 1.000 mm, sem descontar a serra.
+
+| Situação | Como interpretar |
+| --- | --- |
+| Três cortes do mesmo material | Somam 5.500 mm. Sobram 500 mm na barra. |
+| O corte de 1.000 mm exige outro material | A primeira barra fica com 1.500 mm de sobra. O terceiro corte precisa de outra barra compatível. |
 
 ## Como interpretar um plano de corte?
 
 1. Informe em milímetros os comprimentos disponíveis e, para cada corte, a medida, a quantidade e o código da matéria-prima.
 2. O programa distribui os cortes em sequência e mantém um único material por tubo. No PDF, confira os cortes atribuídos a cada barra e a sobra individual.
 3. Compare as sobras por material. Barras com a mesma sobra em milímetros podem gerar pesos diferentes. Verifique a largura de corte da serra e as perdas de preparação antes de fabricar.
+
+## Fluxo de trabalho
+
+```mermaid
+flowchart TD
+    A["Comprimentos"] --> D["Alocação"]
+    B["Cortes"] --> D
+    C["Material"] --> D
+    D --> E["Sobra em mm"]
+    E --> F["Peso estimado"]
+    E --> G["PDF"]
+    F --> G
+```
 
 **Para explorar o código** · [Corte-de-Tubos.py](Corte-de-Tubos.py)
 
