@@ -6,6 +6,14 @@
 
 Aplicação de linha de comando em Python para organizar cortes de tubos de diferentes comprimentos e matérias-primas, distribuir os cortes em tubos disponíveis e gerar um relatório PDF de aproveitamento e desperdício.
 
+## Como interpretar um plano de corte?
+
+1. Informe em milímetros os comprimentos disponíveis e, para cada corte, a medida, a quantidade e o código da matéria-prima.
+2. O programa distribui os cortes em sequência e mantém um único material por tubo. No PDF, confira os cortes atribuídos a cada barra e a sobra individual.
+3. Compare as sobras por material. Barras com a mesma sobra em milímetros podem gerar pesos diferentes. Verifique a largura de corte da serra e as perdas de preparação antes de fabricar.
+
+**Para explorar o código** · [Corte-de-Tubos.py](Corte-de-Tubos.py)
+
 ## Funcionalidades
 
 - Cadastro manual dos comprimentos de tubos disponíveis, em milímetros.
@@ -68,6 +76,6 @@ O PDF é salvo no diretório de trabalho com o padrão `Relatório_Corte_Tubos_D
 - A planilha XLSX é apenas material de apoio: a versão atual não importa os dados diretamente do Excel.
 - O algoritmo não apresenta um parâmetro configurável para largura de serra (kerf), preparação ou outras perdas de processo. Esses fatores devem ser considerados separadamente antes de liberar um plano de corte para produção.
 
-## Publicação segura — 13/12/2026
+## Publicação segura
 
 Os arquivos de entrada incluídos nesta versão contêm somente exemplos sintéticos. Imagens, PDFs e planilhas operacionais anteriores foram retirados da árvore atual. Gráficos e relatórios podem ser gerados localmente com os exemplos. Dados reais devem ficar em pasta local ignorada pelo Git. A remoção da versão atual **não remove cópias dos commits antigos**; a auditoria de histórico registra essa pendência separadamente.
