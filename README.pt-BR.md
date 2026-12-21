@@ -8,6 +8,12 @@
 
 Aplicação de linha de comando em Python para organizar cortes de tubos de diferentes comprimentos e matérias-primas, distribuir os cortes em tubos disponíveis e gerar um relatório PDF de aproveitamento e desperdício.
 
+## Demonstração visual
+
+![Relatório PDF com três cortes em um tubo de 6.000 mm](docs/demo-preview.jpg)
+
+O PDF gerado distribui cortes de 2.500, 2.000 e 1.000 mm em um tubo de 6.000 mm. Os 500 mm restantes equivalem a 0,49 kg para o material de exemplo, sem descontar a largura de corte da serra.
+
 ## Exemplo ilustrativo
 
 O aproveitamento depende do comprimento e da matéria-prima. Para uma barra de 6.000 mm, considere cortes de 2.500, 2.000 e 1.000 mm, sem descontar a serra.

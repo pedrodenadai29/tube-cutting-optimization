@@ -8,6 +8,12 @@
 
 Local Python command-line tool for allocating tube cuts by length and raw material, estimating leftover length and material waste, and producing a PDF cutting report.
 
+## Visual demonstration
+
+![PDF cutting report for three cuts in one 6,000 mm tube](docs/demo-preview.jpg)
+
+The generated PDF assigns 2,500, 2,000 and 1,000 mm cuts to one 6,000 mm tube. The remaining 500 mm correspond to 0.49 kg for the selected sample material, before saw kerf.
+
 ## Worked example
 
 Yield depends on length and material. Consider a 6,000 mm bar and cuts of 2,500, 2,000 and 1,000 mm, ignoring saw kerf.
