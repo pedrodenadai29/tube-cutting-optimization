@@ -6,6 +6,14 @@
 
 Local Python command-line tool for allocating tube cuts by length and raw material, estimating leftover length and material waste, and producing a PDF cutting report.
 
+## How do I read a cutting plan?
+
+1. Enter available stock lengths in millimeters. Specify the length, quantity and material code for each requested cut.
+2. The program assigns cuts sequentially and keeps one material per tube. Review the assigned cuts and remaining length for each bar in the PDF.
+3. Compare leftovers by material. Equal lengths can have different weights. Check saw kerf and setup losses before manufacturing.
+
+**Explore the code** · [Corte-de-Tubos.py](Corte-de-Tubos.py)
+
 ## Features
 
 - Manual stock-length, cut-length, quantity and material entry in millimeters.
@@ -39,4 +47,4 @@ The current sequential heuristic is not proof of a globally optimal cutting plan
 
 [Main script](Corte-de-Tubos.py) · [Reference worksheet](Tubos-para-Cortar.xlsx) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md)
 
-The original Portuguese documentation is preserved in [README.pt-BR.md](README.pt-BR.md), including additional configuration details and limitations.
+For configuration details and limitations in Portuguese, see [README.pt-BR.md](README.pt-BR.md).
