@@ -1,16 +1,40 @@
 # Tube Cutting Optimization
 
+![Python](https://img.shields.io/badge/Python-16324F?style=flat-square) ![PDF](https://img.shields.io/badge/PDF-096B66?style=flat-square)
+
 [Português (Brasil)](README.pt-BR.md) · [Automated checks](https://github.com/pedrodenadai29/tube-cutting-optimization/actions) · [Visual portfolio](https://github.com/pedrodenadai29/pedrodenadai29/blob/main/docs/portfolio-previews.md)
 
 ## Overview
 
 Local Python command-line tool for allocating tube cuts by length and raw material, estimating leftover length and material waste, and producing a PDF cutting report.
 
+## Worked example
+
+Yield depends on length and material. Consider a 6,000 mm bar and cuts of 2,500, 2,000 and 1,000 mm, ignoring saw kerf.
+
+| Scenario | How to read it |
+| --- | --- |
+| All cuts use one material | The cuts total 5,500 mm and leave 500 mm. |
+| The 1,000 mm cut needs another material | The first bar has 1,500 mm left. The final cut needs a separate compatible bar. |
+
 ## How do I read a cutting plan?
 
 1. Enter available stock lengths in millimeters. Specify the length, quantity and material code for each requested cut.
 2. The program assigns cuts sequentially and keeps one material per tube. Review the assigned cuts and remaining length for each bar in the PDF.
 3. Compare leftovers by material. Equal lengths can have different weights. Check saw kerf and setup losses before manufacturing.
+
+## Workflow
+
+```mermaid
+flowchart TD
+    A["Lengths"] --> D["Allocation"]
+    B["Cuts"] --> D
+    C["Material"] --> D
+    D --> E["Leftover length"]
+    E --> F["Estimated weight"]
+    E --> G["PDF"]
+    F --> G
+```
 
 **Explore the code** · [Corte-de-Tubos.py](Corte-de-Tubos.py)
 
@@ -19,10 +43,6 @@ Local Python command-line tool for allocating tube cuts by length and raw materi
 - Manual stock-length, cut-length, quantity and material entry in millimeters.
 - Sequential allocation grouped by material code, retaining a single material per tube.
 - Leftover-length and estimated waste-weight reporting by material; generated PDF.
-
-## Visual demonstration
-
-The application produces local PDF reports. A reviewed synthetic report image is not yet included.
 
 ## Technology stack
 
@@ -46,5 +66,3 @@ The current sequential heuristic is not proof of a globally optimal cutting plan
 ## Project documentation
 
 [Main script](Corte-de-Tubos.py) · [Reference worksheet](Tubos-para-Cortar.xlsx) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md)
-
-For configuration details and limitations in Portuguese, see [README.pt-BR.md](README.pt-BR.md).
